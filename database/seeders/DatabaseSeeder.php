@@ -6,32 +6,33 @@ use App\Enums\RoleName;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
         $this->call(RolesAndPermissionsSeeder::class);
         $this->call(NewsletterSeeder::class);
 
-        // User::factory()->create([
-        //     'name' => 'Sad User',
-        //     'email' => 'sad@example.com',
-        //     'password' => '123456789'
-        // ]);
+        $email = env('ADMIN_EMAIL');
+        $password = env('ADMIN_PASSWORD');
 
-        $admin = User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'demo@example.com',
-            'password' => '123456789'
-        ]);
+        if (! $email || ! $password) {
+            $this->command?->warn('ADMIN_EMAIL / ADMIN_PASSWORD not set in .env: skipping admin user.');
+            return;
+        }
+
+        $admin = User::updateOrCreate(
+            ['email' => $email],
+            [
+                'name' => env('ADMIN_NAME', 'Administrator'),
+                'password' => Hash::make($password),
+                'email_verified_at' => now(),
+            ],
+        );
 
         $admin->assignRole(RoleName::SuperAdministrator->value);
     }
