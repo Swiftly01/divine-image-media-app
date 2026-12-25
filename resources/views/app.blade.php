@@ -56,6 +56,9 @@
 
     @fonts
 
+    {{-- Link preview tags, only for pages that provide them --}}
+    @includeWhen(isset($meta), 'partials.social-meta')
+
     @viteReactRefresh
     @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
     <x-inertia::head>

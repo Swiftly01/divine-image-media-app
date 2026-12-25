@@ -1,3 +1,5 @@
+import type { ShareData } from '@/types/share';
+
 export interface ArticleAuthor {
     name: string;
     title?: string | null;
@@ -60,4 +62,5 @@ export interface ArticlePageProps {
         links: TrendingLink[];
     };
     readNext: RelatedArticle[];
+    share: ShareData;
 }

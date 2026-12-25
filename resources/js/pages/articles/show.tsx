@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
-import { Bookmark, Printer, Share2 } from 'lucide-react';
+import { Bookmark, Printer } from 'lucide-react';
 import { ArticleBody } from '@/components/article/article-body';
+import { ShareDialog } from '@/components/article/share-dialog';
 import { ArticleCard } from '@/components/site/article-card';
 import { ArticleMedia } from '@/components/site/article-media';
 import { SectionHeader } from '@/components/site/section-header';
@@ -10,7 +11,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import type { ArticlePageProps } from '@/types/article';
 
 export default function ArticleShow(props: ArticlePageProps) {
-    const { category, categoryHref, title, publishedAt, author, heroImage, heroCaption, toc, bodyHtml, trending, readNext } =
+    const { category, categoryHref, title, publishedAt, author, heroImage, heroCaption, toc, bodyHtml, trending, readNext, share } =
         props;
 
     return (
@@ -55,9 +56,7 @@ export default function ArticleShow(props: ArticlePageProps) {
                 <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[auto_1fr_260px] lg:px-8">
                     {/* Share / bookmark / print rail */}
                     <div className="hidden flex-col gap-3 lg:flex">
-                        <button type="button" aria-label="Share" className="rounded-full border border-border p-2 text-muted-foreground hover:text-brand-600">
-                            <Share2 className="size-4" />
-                        </button>
+                        <ShareDialog title={title} share={share} className="rounded-full border border-border p-2 text-muted-foreground hover:text-brand-600" />
                         <button type="button" aria-label="Bookmark" className="rounded-full border border-border p-2 text-muted-foreground hover:text-brand-600">
                             <Bookmark className="size-4" />
                         </button>
@@ -68,6 +67,11 @@ export default function ArticleShow(props: ArticlePageProps) {
 
                     {/* Body */}
                     <div className="min-w-0">
+                        {/* The side rail is hidden on small screens, so show Share here */}
+                        <div className="mb-4 flex justify-end lg:hidden">
+                            <ShareDialog title={title} share={share} className="rounded-full border border-border p-2 text-muted-foreground hover:text-brand-600" />
+                        </div>
+
                         {toc.length > 0 && (
                             <Card className="mb-8">
                                 <CardContent className="py-4">

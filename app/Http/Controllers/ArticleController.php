@@ -111,9 +111,11 @@
 namespace App\Http\Controllers;
 
 use App\Enums\ArticleStatus;
+use App\Enums\SharePlatform;
 use App\Models\Article;
 use App\Presenters\ArticlePresenter;
 use App\Repositories\Contracts\ArticleRepositoryInterface;
+use App\Support\Sharing\SocialMeta;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -133,6 +135,8 @@ class ArticleController extends Controller
 
         $article->incrementViews();
 
+        $meta = SocialMeta::fromArticle($article);
+
         return Inertia::render('articles/show', [
             ...ArticlePresenter::toShowPage($article),
             'trending' => [
@@ -140,7 +144,12 @@ class ArticleController extends Controller
                 'links' => $this->trendingLinks($article),
             ],
             'readNext' => $this->readNext($article),
-        ]);
+            'share' => [
+                'url' => $meta->url,
+                'links' => SharePlatform::linksFor($meta->url, $meta->title),
+            ],
+        // Passed to the Blade layout for link preview tags
+        ])->withViewData('meta', $meta);
     }
 
     /**

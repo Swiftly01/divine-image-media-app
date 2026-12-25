@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Enums\ArticleStatus;
 use App\Enums\ContentType;
 use App\Enums\PermissionName;
+use App\Filament\Actions\ShareArticleAction;
 use App\Models\Article;
 use App\Models\Category;
 use App\Services\ArticleService;
@@ -247,6 +248,8 @@ abstract class BaseArticleResource extends Resource
                         ? route('home') // swap for a real blog-post show route once the public site has one
                         : route('articles.show', $record->slug))
                     ->openUrlInNewTab(),
+
+                ShareArticleAction::make(),
 
                 Action::make('publish')
                     ->icon('heroicon-o-check-circle')
